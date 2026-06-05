@@ -1,0 +1,28 @@
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local ToggleButton = Instance.new("TextButton")
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+Frame.Size = UDim2.new(0, 200, 0, 100)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -50)
+Frame.Parent = ScreenGui
+
+ToggleButton.Size = UDim2.new(0, 150, 0, 50)
+ToggleButton.Position = UDim2.new(0.5, -75, 0.5, -25)
+ToggleButton.Text = "Feature: OFF"
+ToggleButton.Parent = Frame
+
+local enabled = false
+
+ToggleButton.MouseButton1Click:Connect(function()
+    enabled = not enabled
+
+    if enabled then
+        ToggleButton.Text = "Feature: ON"
+        -- Put your legitimate feature here
+    else
+        ToggleButton.Text = "Feature: OFF"
+        -- Disable your feature here
+    end
+end)
